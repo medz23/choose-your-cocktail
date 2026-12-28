@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alege-ți cocktailul</title>
+  <meta name="description" content="90 de cocktailuri și 16 shoturi pentru Revelion. Alege culoarea, tăria și ingredientele pe care le vrei sau nu le vrei.">
+  <meta property="og:title" content="Alege-ți cocktailul">
+  <meta property="og:description" content="90 de cocktailuri și 16 shoturi pentru Revelion. Alege culoarea, tăria și ingredientele.">
+  <meta name="theme-color" content="#6a0f27">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top wrap" id="top">
+    <h1>Alege-ți cocktailul</h1>
+    <p>Avem <span id="total">90 de cocktailuri și 16 shoturi</span>. Spune ce culoare vrei, cât de tare să fie și ce să aibă sau să nu aibă în el.</p>
+    <div class="shelf" id="colors" role="group" aria-label="Culoare"></div>
+  </header>
+
+  <main class="wrap columns">
+    <div class="filters">
+      <section>
+        <h2>Cât de tare?</h2>
+        <div class="row" id="strength" role="group" aria-label="Tărie"></div>
+      </section>
+      <section>
+        <h2>Cum să fie?</h2>
+        <div class="row" id="taste" role="group" aria-label="Gust și fel"></div>
+      </section>
+      <section>
+        <h2>Ingrediente</h2>
+        <p class="hint">Apasă + la ce vrei și − la ce nu vrei.</p>
+        <div id="ingredients"></div>
+        <p class="note">„Fără lapte” scoate și Sheridan’s. „Fără scorțișoară” scoate și Fireball și Rakomelo.</p>
+      </section>
+    </div>
+
+    <div id="results">
+      <div class="results-head">
+        <h2 id="count" aria-live="polite"></h2>
+        <button class="pill" id="surprise">Surprinde-mă</button>
+      </div>
+      <div class="active" id="active"></div>
+      <div class="group" id="matches"><p></p><div class="grid"></div></div>
+      <div class="group" id="partial"><p></p><div class="grid"></div></div>
+    </div>
+  </main>
+
+  <!-- phones and narrow windows only: jumps to the results and back to the filters -->
+  <div class="bar">
+    <button class="main" id="jump"></button>
+    <button class="pill" id="clear" hidden>Șterge tot</button>
+  </div>
+
+  <dialog id="recipe" aria-labelledby="recipe-name">
+    <div class="recipe">
+      <div class="photo" id="recipe-photo"></div>
+      <div class="text">
+        <h2 id="recipe-name"></h2>
+        <div class="meta" id="recipe-meta"></div>
+        <ul id="recipe-list"></ul>
+        <p class="how" id="recipe-how"></p>
+        <div class="actions">
+          <button class="pill main" id="another">Dă-mi altul</button>
+          <button class="pill" id="close">Închide</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

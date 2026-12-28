@@ -1,0 +1,564 @@
+/* One palette for everyone: sour-cherry ground, prosecco-yellow accent. Change the colours here. */
+:root {
+  color-scheme: dark;
+  --bg: #6a0f27;
+  --deep: #3b0715;
+  --ink: #fff6ec;
+  --soft: #f3c5c9;
+  --line: #a8475d;
+  --hi: #f5df8b;
+  --hi-ink: #3b0715;
+  --disp: "Abril Fatface", "Playfair Display", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  background: var(--bg);
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Figtree,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+.results-head h2 {
+  font-family: var(--disp);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 3px solid var(--hi);
+  outline-offset: 2px;
+}
+.wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1.5px solid var(--line);
+  font-weight: 600;
+}
+.pill[aria-pressed="true"],
+.main {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: var(--hi-ink);
+}
+@media (min-width: 700px) {
+  .wrap {
+    padding-inline: 28px;
+  }
+}
+@media (hover: hover) {
+  .pill:hover {
+    border-color: var(--hi);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.top {
+  padding-block: 28px 0;
+}
+.top h1 {
+  font-size: clamp(38px, 8.2vw, 60px);
+}
+.top p {
+  margin-top: 10px;
+  max-width: 46ch;
+  color: var(--soft);
+  font-size: 17px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 14px;
+  margin-top: 18px;
+}
+.shelf button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.shelf svg {
+  width: min(84%, 92px);
+  height: auto;
+  display: block;
+  transform-origin: 50% 100%;
+  transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.shelf span {
+  width: 100%;
+  padding: 7px 2px 8px;
+  background: var(--deep);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  border-top: 3px solid #8f2a42;
+}
+.shelf [aria-pressed="true"] span {
+  background: var(--hi);
+  color: var(--hi-ink);
+  border-top-color: #fff6d0;
+}
+.shelf [aria-pressed="true"] svg {
+  transform: scale(1.1);
+}
+.shelf.some [aria-pressed="false"] svg {
+  opacity: 0.5;
+}
+.shelf button:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 620px) {
+  .shelf {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .top {
+    padding-top: 40px;
+  }
+  .shelf {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-top: 26px;
+  }
+}
+.columns {
+  display: grid;
+  gap: 34px;
+  padding-block: 28px 120px;
+}
+.filters h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.filters h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+  margin: 16px 0 8px;
+}
+.filters section + section {
+  margin-top: 26px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters .hint {
+  color: var(--soft);
+  font-size: 15px;
+}
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 8px;
+}
+.ingredient {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  align-items: stretch;
+  min-height: 46px;
+  border-radius: 12px;
+  background: #7d1932;
+  overflow: hidden;
+  cursor: pointer;
+}
+.ingredient b {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.12;
+  user-select: none;
+}
+.ingredient button {
+  display: grid;
+  place-content: center;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  background: #8d2640;
+}
+.ingredient button:focus-visible {
+  outline-offset: -3px;
+}
+.ingredient.want {
+  background: var(--hi);
+  color: var(--hi-ink);
+}
+.ingredient.want button {
+  background: #e3c968;
+}
+.ingredient.want button:first-child {
+  opacity: 0.45;
+}
+.ingredient.avoid {
+  background: var(--deep);
+  color: var(--soft);
+}
+.ingredient.avoid b {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.ingredient.avoid button {
+  background: #54101f;
+}
+.ingredient.avoid button:first-child {
+  background: var(--soft);
+  color: var(--deep);
+}
+.filters .note {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+@media (max-width: 380px) {
+  .ingredient {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+  }
+}
+@media (min-width: 1000px) {
+  .columns {
+    grid-template-columns: 352px minmax(0, 1fr);
+    gap: 44px;
+    padding-block: 34px 72px;
+  }
+  .filters {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 4px 12px 28px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+}
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.results-head h2 {
+  font-size: clamp(28px, 5vw, 40px);
+}
+.active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.active:empty {
+  display: none;
+}
+.active button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: var(--deep);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.active button::after {
+  content: "×";
+  margin-left: 8px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--hi);
+}
+.active .all {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.active .all::after {
+  content: none;
+}
+.group {
+  margin-top: 22px;
+}
+.group > p {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 22px 14px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+}
+.card .photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 900/836;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--deep);
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card .photo svg {
+  display: block;
+  height: 78%;
+  margin: 12% auto 0;
+}
+.card strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.card .number {
+  color: var(--hi);
+  margin-right: 7px;
+}
+.strength {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.levels {
+  display: inline-flex;
+  gap: 3px;
+}
+.levels i {
+  width: 7px;
+  height: 11px;
+  border-radius: 1px 1px 3px 3px;
+  background: #93304a;
+}
+.levels .full {
+  background: var(--hi);
+}
+.card small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+@media (hover: hover) {
+  .card:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    gap: 28px 18px;
+  }
+}
+.none p {
+  font-size: 18px;
+  max-width: 40ch;
+}
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--deep);
+}
+.bar .main {
+  flex: 1;
+  min-height: 50px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.bar .pill {
+  min-height: 50px;
+  border-radius: 25px;
+}
+@media (min-width: 1000px) {
+  .bar {
+    display: none;
+  }
+}
+dialog {
+  width: min(920px, 100vw);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--deep);
+  color: var(--ink);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #1d0209d9;
+}
+.recipe {
+  display: grid;
+}
+.recipe .photo {
+  background: #54101f;
+}
+.recipe img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 900/836;
+  object-fit: cover;
+  max-height: 44vh;
+}
+.recipe .photo svg {
+  display: block;
+  height: min(44vh, 360px);
+  margin: 0 auto;
+  padding-top: 20px;
+}
+.recipe .text {
+  padding: 20px 18px 22px;
+}
+.recipe h2 {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(30px, 6vw, 42px);
+  line-height: 1.05;
+}
+.recipe .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.recipe ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.recipe li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  padding: 8px 0;
+  border-top: 1px solid #6d1f34;
+  font-size: 17px;
+}
+.recipe li b {
+  font-weight: 700;
+  color: var(--hi);
+}
+.recipe li.plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+.recipe .how {
+  margin-top: 14px;
+  font-size: 17px;
+  max-width: 52ch;
+}
+.recipe .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+@media (max-width: 719px) {
+  dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .recipe {
+    min-height: 100%;
+    grid-template-rows: auto 1fr;
+  }
+  .recipe .text {
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe .actions {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .recipe .actions button {
+    flex: 1;
+  }
+}
+@media (min-width: 720px) {
+  dialog {
+    border-radius: 6px;
+  }
+  .recipe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .recipe .photo,
+  .recipe img {
+    height: 100%;
+  }
+  .recipe img {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 440px;
+  }
+  .recipe .photo svg {
+    height: 420px;
+  }
+  .recipe .text {
+    padding: 30px 30px 28px;
+  }
+}

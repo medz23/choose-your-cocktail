@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jocuri de băut</title>
+  <meta name="description" content="Ruletă cu nume, cursă, bombă și altele, pentru Revelion.">
+  <meta property="og:title" content="Jocuri de băut">
+  <meta property="og:description" content="Ruletă cu nume, cursă, bombă și altele, pentru Revelion.">
+  <meta name="theme-color" content="#6a0f27">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+
+  <header class="top wrap narrow">
+    <div class="over">
+      <a class="back" href="index.html">← Meniu</a>
+      <button class="pill" data-score>Scor</button>
+    </div>
+    <h1>Jocuri de băut</h1>
+  </header>
+
+  <main class="wrap narrow">
+    <div class="modes" id="modes">
+      <button data-mode="one">Toți pe un telefon</button>
+      <button data-mode="own">Fiecare pe al lui</button>
+    </div>
+    <section class="who" id="who">
+      <h2><label for="name">Cine joacă?</label></h2>
+      <form id="add">
+        <input id="name" placeholder="Nume" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+        <button class="pill main">Adaugă</button>
+      </form>
+      <div class="active" id="players"></div>
+    </section>
+    <div class="games" id="games"></div>
+  </main>
+
+  <dialog id="game" aria-labelledby="game-name">
+    <div class="game">
+      <header>
+        <h2 id="game-name"></h2>
+        <button class="pill" id="close">Închide</button>
+      </header>
+      <div class="rule"><p id="rule"></p><button class="link" data-score>Scor</button></div>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+  </dialog>
+
+  <dialog id="score" aria-labelledby="score-name">
+    <div class="log">
+      <h2 id="score-name">Scor</h2>
+      <ul id="score-list"></ul>
+      <div class="actions">
+        <button class="pill main" id="score-close">Închide</button>
+        <button class="pill" id="score-clear"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="cheers" aria-labelledby="cheers-word" aria-describedby="cheers-drink">
+    <div id="cheers-gif"></div>
+    <p class="word" id="cheers-word"></p>
+    <p id="cheers-drink"></p>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="glass.js"></script>
+  <script src="gifs.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>

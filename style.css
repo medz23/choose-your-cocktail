@@ -51,7 +51,8 @@ button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--hi);
   outline-offset: 2px;
 }
@@ -66,6 +67,10 @@ button:focus-visible {
   border-radius: 22px;
   border: 1.5px solid var(--line);
   font-weight: 600;
+}
+a.pill {
+  color: inherit;
+  text-decoration: none;
 }
 .pill[aria-pressed="true"],
 .main {
@@ -117,6 +122,12 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+}
+@media (max-width: 420px) {
+  .mine .pill {
+    padding: 0 11px;
+    font-size: 15px;
+  }
 }
 .mine svg {
   width: 17px;
@@ -213,10 +224,6 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 8px;
 }
-.filters .hint {
-  color: var(--soft);
-  font-size: 15px;
-}
 .ingredients {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
@@ -240,6 +247,14 @@ button:focus-visible {
   font-weight: 600;
   line-height: 1.12;
   user-select: none;
+}
+.ingredient small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--soft);
+}
+.ingredient.want small {
+  color: inherit;
 }
 .ingredient button {
   display: grid;
@@ -276,11 +291,6 @@ button:focus-visible {
 .ingredient.avoid button:first-child {
   background: var(--soft);
   color: var(--deep);
-}
-.filters .note {
-  margin-top: 12px;
-  color: var(--soft);
-  font-size: 14px;
 }
 @media (max-width: 380px) {
   .ingredient {
@@ -566,6 +576,11 @@ dialog::backdrop {
   font-weight: 700;
   color: var(--hi);
 }
+.recipe li small {
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: 15px;
+}
 .recipe li.plain {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -630,15 +645,28 @@ dialog::backdrop {
 }
 .log li {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   border-top: 1px solid #6d1f34;
   font-size: 17px;
 }
+.log .name {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  line-height: 1.25;
+  text-align: left;
+}
+.log .name b {
+  display: block;
+  font-weight: 600;
+}
 .log time {
-  color: var(--hi);
-  font-weight: 700;
+  color: var(--soft);
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .log .photo {
@@ -658,29 +686,28 @@ dialog::backdrop {
   height: 42px;
   margin: 3px auto 0;
 }
-.log .name {
+.counter {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: 40px 26px 40px;
   align-items: center;
-  gap: 12px;
-  padding: 6px 0;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: left;
+  border-radius: 12px;
+  background: #54101f;
+  text-align: center;
 }
-.log .remove {
-  width: 44px;
+.counter button {
   height: 44px;
-  margin-right: -12px;
-  font-size: 24px;
+  font-size: 23px;
+  font-weight: 500;
   line-height: 1;
-  color: var(--soft);
 }
-.log .gone time,
+.counter b {
+  color: var(--hi);
+  font-variant-numeric: tabular-nums;
+}
 .log .gone .name {
   opacity: 0.5;
 }
-.log .gone .name span {
+.log .gone .name b {
   text-decoration: line-through;
 }
 .log .note {
@@ -732,7 +759,7 @@ dialog::backdrop {
   }
 }
 @media (hover: hover) {
-  .log button.name:hover span {
+  .log button.name:hover b {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;

@@ -2,7 +2,7 @@
 
 > It's our New Year beverage menu.
 
-Filter 147 cocktails, 27 shots and 20 plain drinks (sparkling wine, beer, mulled wine, soft drinks) by type, hot or cold, colour, strength, taste, and the ingredients you want or don't want. Tap a drink for the amounts and how to make it, or let the page surprise you. The search bar looks through names, ingredients, colours and tastes, without caring about diacritics or a wrong letter. The page itself is in Romanian.
+Filter 148 cocktails, 27 shots and 20 plain drinks (sparkling wine, beer, mulled wine, soft drinks) by type, hot or cold, colour, strength, taste, and the ingredients you want or don't want. Tap a drink for the amounts and how to make it, or let the page surprise you. The search bar looks through names, ingredients, colours and tastes, without caring about diacritics or a wrong letter. The page itself is in Romanian.
 
 Tap the heart to keep favourites, and "Am băut asta" to add a drink, with the time, to your own list of what you had each evening, with a counter for each drink; a random GIF or picture pops up every time. From the hearts and from the thumbs down the menu learns what each person likes: "if you liked X and Y, try these" goes first, and what resembles the drinks they didn't like goes last. All of it stays in the visitor's browser (`localStorage`): nothing is sent anywhere, and everyone sees only their own.
 

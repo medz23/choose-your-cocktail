@@ -134,11 +134,11 @@
   const SMALL_WORDS = ['cu', 'si', 'de', 'din', 'la', 'o', 'un', 'and', 'with'];
   let query = '', found = null; // found: drink, how well it fits: 0 is the best
 
-  // how many letters are wrong, missing or too many
+  // how many letters of a are wrong, missing or too many, next to the start of b
   function distance(a, b) {
     let row = [...b, ''].map((letter, i) => i);
     for (let i = 1; i <= a.length; i++) row = row.reduce((next, up, j) => [...next, j ? Math.min(next[j - 1] + 1, up + 1, row[j - 1] + (a[i - 1] !== b[j - 1])) : i], []);
-    return row[b.length];
+    return Math.min(...row);
   }
   function search(text) {
     query = text.trim();
@@ -149,7 +149,8 @@
     found = !parts.length ? null : collect(({ name, all }) =>
       name.startsWith(whole) ? 0 : everyPart(part => name.split(' ').some(word => word.startsWith(part))) ? 1 : everyPart(part => name.includes(part)) ? 2 : everyPart(part => all.includes(part)) ? 3 : -1);
     // nothing: maybe it was typed wrong
-    if (found && !found.size) found = collect(({ all }) => everyPart(part => all.split(/[^a-z0-9]+/).some(word => distance(part, word) <= (part.length > 6 ? 2 : part.length > 3 ? 1 : 0))) ? 0 : -1);
+    const near = text => everyPart(part => text.includes(part) || text.split(/[^a-z0-9]+/).some(word => distance(part, word) <= (part.length > 6 ? 2 : part.length > 3 ? 1 : 0)));
+    if (found && !found.size) found = collect(({ name, all }) => near(name) ? 0 : near(all) ? 1 : -1);
   }
 
   // -1 when the drink is filtered out, otherwise how many of the wanted ingredients it has

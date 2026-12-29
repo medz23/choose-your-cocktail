@@ -167,3 +167,4 @@ Photos from Unsplash (unsplash.com/license), cropped and resized.
 193.jpg  https://unsplash.com/photos/2qnyu0DP2JI
 194.jpg  https://unsplash.com/photos/mZT5bMpmDGQ
 195.jpg  https://unsplash.com/photos/-9Rh94dgre8
+196.jpg  https://unsplash.com/photos/aaIfOLKsuk8

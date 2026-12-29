@@ -115,6 +115,95 @@ a.pill {
   color: var(--soft);
   font-size: 17px;
 }
+.search {
+  position: relative;
+  max-width: 460px;
+  margin-top: 16px;
+  scroll-margin-top: 12px;
+}
+.search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px 0 46px;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3c5c9' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 15px 50% / 21px no-repeat;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder {
+  color: var(--soft);
+  opacity: 0.8;
+}
+.search input:focus {
+  outline: none;
+  border-color: var(--hi);
+}
+#hits {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  z-index: 5;
+  margin: 0;
+  padding: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--deep);
+  box-shadow: 0 14px 34px #1d020980;
+  list-style: none;
+}
+#hits button:not(.link) {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 5px;
+  border-radius: 9px;
+  line-height: 1.25;
+  text-align: left;
+}
+#hits .link {
+  width: 100%;
+}
+#hits .none {
+  padding: 10px 12px;
+  color: var(--soft);
+}
+#hits b,
+#hits small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#hits small {
+  color: var(--soft);
+  font-size: 14px;
+}
+#hits .photo,
+#similar .photo {
+  display: block;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #54101f;
+}
+#hits img,
+#similar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#hits .photo svg,
+#similar .photo svg {
+  display: block;
+  height: 88%;
+  margin: 4% auto 0;
+}
 .mine {
   margin-top: 16px;
 }
@@ -237,6 +326,9 @@ a.pill {
   border-radius: 12px;
   background: #7d1932;
   overflow: hidden;
+}
+.ingredient.want,
+.ingredient.avoid {
   cursor: pointer;
 }
 .ingredient b {
@@ -362,6 +454,33 @@ a.pill {
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 12px;
+}
+/* what you may like, before the rest */
+#tips > p {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+#tips + #matches {
+  margin-top: 34px;
+}
+#unlikely .card {
+  opacity: 0.62;
+}
+#see-tips {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 4;
+  padding: 0 22px;
+  box-shadow: 0 8px 26px #1d0209b3;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+@media (max-width: 999px) {
+  #see-tips {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
 }
 .grid {
   display: grid;
@@ -526,6 +645,43 @@ dialog::backdrop {
   height: 44px;
   padding: 10px;
 }
+.recipe #recipe-nope {
+  right: 59px;
+}
+.recipe .verdict:not([hidden]) {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.recipe .verdict .pill {
+  min-width: 64px;
+}
+#similar {
+  margin-top: 20px;
+  scroll-margin-bottom: 110px;
+}
+#similar h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+#similar div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
+#similar button {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+#similar .photo {
+  height: 74px;
+  margin-bottom: 6px;
+}
 .recipe .photo {
   background: #54101f;
 }
@@ -663,6 +819,29 @@ dialog::backdrop {
 .log .name b {
   display: block;
   font-weight: 600;
+}
+.log li > span {
+  padding: 8px 0 4px;
+}
+.log .verdict {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+.log .icon {
+  padding: 7px 9px;
+}
+.log .icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.log .icon[aria-pressed="true"] svg {
+  fill: var(--hi);
+  stroke: var(--hi);
 }
 .log time {
   color: var(--soft);
@@ -821,6 +1000,9 @@ dialog::backdrop {
   }
   .recipe .like {
     right: calc(50% + 5px);
+  }
+  .recipe #recipe-nope {
+    right: calc(50% + 59px);
   }
   .recipe img {
     aspect-ratio: auto;

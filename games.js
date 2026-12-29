@@ -76,6 +76,22 @@
   }
   const waterGlass = () => drawGlass('tumbler', { liquid: '#bfe6f7', shade: '#98cfe8', surface: '#e6f7fd' });
 
+  // the drinks for the games: without what is on minus in the menu or was not liked. What is on plus or fits the taste comes up more often
+  const MENU_KEY = 'alege-cocktailul', recent = [];
+  function offer(drinks) {
+    const { liked = [], disliked = [], avoid = [] } = kept(MENU_KEY, {});
+    let want = [];
+    try { want = JSON.parse(sessionStorage.getItem(MENU_KEY))?.want || []; } catch {}
+    taste.learn(liked, disliked);
+    const possible = drinks.filter(drink => !drink.has.some(key => avoid.includes(key))), nicer = possible.filter(drink => !taste.isUnlikely(drink));
+    const allowed = nicer.length ? nicer : possible;
+    const fresh = allowed.filter(drink => !recent.slice(-Math.ceil(allowed.length / 2)).includes(drink));
+    const drink = pick(fresh.flatMap(drink => Array(drink.has.some(key => want.includes(key)) || taste.isLikely(drink) ? 4 : 1).fill(drink)));
+    if (drink) recent.push(drink);
+    return drink; // nothing, when everything is on minus
+  }
+  const SHOTS = DRINKS.filter(drink => drink.type === 'shot');
+
   // everything comes up once, in random order, before anything repeats
   function deck(list) {
     let left = [];
@@ -328,7 +344,7 @@
     button.disabled = true;
     timer = setTimeout(() => {
       const name = players[winner], others = players.filter(other => other !== name), other = pick(others), [task, who] = pick(WHEEL);
-      const text = task.replace('{other}', () => other).replace('{shot}', () => pick(DRINKS.filter(drink => drink.type === 'shot')).name);
+      const text = task.replace('{other}', () => other).replace('{shot}', () => offer(SHOTS)?.name || 'la alegere');
       result.innerHTML = `<p class="big">${safe(name)}</p><p class="task">${safe(text)}</p>`;
       if (who === 'me') drinks([name]);
       if (who === 'both') drinks([name, other], `${name} și ${other} beau o gură`);
@@ -1015,10 +1031,8 @@
 
   // ----- Băutură sălbatică: a random drink from the menu walks on the bar, you catch it by throwing a shaker
 
-  const wildDrink = deck(DRINKS.filter(drink => !drink.plain));
-
   function wild() {
-    const name = named(1) ? nextPlayer() : '', drink = wildDrink(), ditto = Math.random() < DITTOS;
+    const name = named(1) ? nextPlayer() : '', drink = offer(DRINKS.filter(drink => !drink.plain)) || offer(DRINKS) || pick(DRINKS), ditto = Math.random() < DITTOS;
     const again = [name && players.length > 1 ? 'Următorul' : 'Încă una', () => next(wild)];
     show(`<div class="duel one wild"><div data-side="1"></div><p class="lives"></p><p class="tag">${name && `<b>${safe(name)}</b>`}<strong>${drink.name}</strong><small>${drink.abv ? `cam ${drink.abv}% alcool` : 'fără alcool'}</small></p>` +
       `<i class="prey">${drawDrink(drink).replace('<svg', '<svg preserveAspectRatio="xMidYMax meet"')}</i><i class="shaker">${SHAKER}</i></div>`);
@@ -1246,8 +1260,8 @@
     };
   }
   function drinkShot(loser) {
-    const { name, recipe } = pick(DRINKS.filter(drink => drink.type === 'shot'));
-    show(`<p class="big">${safe(loser)}</p><p class="task">bea un shot</p><p class="say">${name}</p><p class="task">${recipe.join(', ')}</p>`,
+    const shot = offer(SHOTS);
+    show(`<p class="big">${safe(loser)}</p><p class="task">bea un shot${shot ? `</p><p class="say">${shot.name}</p><p class="task">${shot.recipe.join(', ')}` : ' la alegere'}</p>`,
       ['Gata', () => { next(challenge); cheer(`${loser} bea un shot`, 0); }], ['Alt shot', () => drinkShot(loser)]);
   }
   const CHALLENGES = [

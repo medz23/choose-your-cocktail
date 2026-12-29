@@ -23,7 +23,7 @@ const { drawGlass, drawDrink, picture, LIQUIDS } = (() => {
     'flute u': GOLD, 'coupe u': GOLD, 'cup r': WINE, 'wine r': WINE, 'tumbler r': WINE, 'highball m': BERRY, 'flute m': BERRY,
     'coupe i': ['#3a180d', '#220c06', '#c99a6b'],
   };
-  // the glass for a drink that has a photo, so none in data.js
+  // the glass for a drink that has none in data.js
   const USUAL = { champagne: 'flute', long: 'highball', short: 'tumbler', hot: 'cup', beer: 'beer', soft: 'highball' };
 
   // out: glass outline, liquid: what is filled, shade: darker right side,
@@ -132,9 +132,14 @@ const { drawGlass, drawDrink, picture, LIQUIDS } = (() => {
     if (!top) return drawGlass(shape, { liquid: bottom[0], shade: bottom[1], surface: bottom[2], garnish });
     return drawGlass(shape, { surface: top[2], layers: [top[0], bottom[0], bottom[0]], garnish });
   }
-  // shots and the drinks with a glass in data.js are drawn, the others have a photo
-  const picture = (drink, extra) => drink.type === 'shot' || drink.glass ? drawDrink(drink) :
+  // shots are drawn, the others have a photo
+  const picture = (drink, extra) => drink.type === 'shot' ? drawDrink(drink) :
     `<img src="img/${String(drink.n).padStart(2, '0')}.jpg" width="640" height="594" ${extra}>`;
+  // a photo that is missing or doesn't load gives its place to the drawn glass
+  addEventListener('error', ({ target }) => {
+    const [, n] = target.src?.match(/\/img\/(\d+)\.jpg$/) || [], drink = n && DRINKS.find(drink => drink.n === +n);
+    if (drink) target.outerHTML = drawDrink(drink);
+  }, true);
 
   return { drawGlass, drawDrink, picture, LIQUIDS };
 })();

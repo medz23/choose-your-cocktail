@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alege-ți cocktailul</title>
-  <meta name="description" content="119 cocktailuri și 23 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele pe care le vrei sau nu le vrei.">
+  <meta name="description" content="147 de cocktailuri și 27 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele pe care le vrei sau nu le vrei.">
   <meta property="og:title" content="Alege-ți cocktailul">
-  <meta property="og:description" content="119 cocktailuri și 23 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele.">
+  <meta property="og:description" content="147 de cocktailuri și 27 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele.">
   <meta name="theme-color" content="#6a0f27">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,11 @@
 
   <header class="top wrap" id="top">
     <h1>Alege-ți cocktailul</h1>
-    <p>Avem <span id="total">119 cocktailuri și 23 de shoturi</span>, plus șampanie, bere, vin fiert și soft drinks.</p>
+    <p>Avem <span id="total">147 de cocktailuri și 27 de shoturi</span>, plus șampanie, bere, vin fiert și soft drinks.</p>
+    <div class="search" role="search">
+      <input id="search" type="search" placeholder="Caută o băutură sau un ingredient" aria-label="Caută" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <ul id="hits" hidden></ul>
+    </div>
     <div class="row mine" role="group" aria-label="Ale tale">
       <button class="pill" data-mine="liked">Preferate<b id="liked-count"></b></button>
       <button class="pill" id="open-log">Ce am băut<b id="log-count"></b></button>
@@ -56,10 +60,14 @@
         <button class="pill" id="surprise">Surprinde-mă</button>
       </div>
       <div class="active" id="active"></div>
+      <div class="group" id="tips"><p></p><div class="grid"></div></div>
       <div class="group" id="matches"><p></p><div class="grid"></div></div>
       <div class="group" id="partial"><p></p><div class="grid"></div></div>
+      <div class="group" id="unlikely"><p></p><div class="grid"></div></div>
     </div>
   </main>
+
+  <button class="pill main" id="see-tips" hidden>Vezi ce ți-ar mai plăcea</button>
 
   <!-- phones and narrow windows only: jumps to the results and back to the filters -->
   <div class="bar">
@@ -75,7 +83,9 @@
         <div class="meta" id="recipe-meta"></div>
         <ul id="recipe-list"></ul>
         <p class="how" id="recipe-how"></p>
+        <div id="similar" hidden></div>
         <div class="actions">
+          <p class="verdict" id="verdict" hidden>Ți-a plăcut?<button class="pill" data-like>Da</button><button class="pill" data-nope>Nu</button></p>
           <div class="drank">
             <button class="pill" id="drank">Am băut asta</button>
             <button class="link" id="undo" hidden>Anulează</button>
@@ -84,7 +94,8 @@
           <button class="pill" id="close">Închide</button>
         </div>
       </div>
-      <button class="like" id="recipe-like"></button>
+      <button class="like" id="recipe-like" data-like></button>
+      <button class="like" id="recipe-nope" data-nope></button>
     </div>
   </dialog>
 
@@ -107,6 +118,7 @@
   </dialog>
 
   <script src="data.js"></script>
+  <script src="taste.js"></script>
   <script src="glass.js"></script>
   <script src="gifs.js"></script>
   <script src="app.js"></script>

@@ -1,6 +1,30 @@
-// Draws a glass as SVG, with the light from the left. Used by the menu (app.js) and by the games (games.js).
-const drawGlass = (() => {
+// The pictures of the drinks: a photo or a glass drawn as SVG, with the light from the left.
+// Used by the menu (app.js) and by the games (games.js).
+const { drawGlass, drawDrink, picture, LIQUIDS } = (() => {
   'use strict';
+
+  // the colours, by the letters in data.js: liquid, shaded side, surface
+  const LIQUIDS = {
+    r: ['#e0263b', '#b0142b', '#f4596a'],
+    z: ['#f58fb0', '#dc6a92', '#ffc0d2'],
+    o: ['#ff8a1f', '#e36a0a', '#ffb055'],
+    g: ['#f7d33c', '#dcb11f', '#fff3b8'],
+    v: ['#4fb53a', '#35902a', '#8bdc70'],
+    a: ['#1f9fe6', '#1179bd', '#74cdfa'],
+    m: ['#8a4fd0', '#6b35ad', '#b98af0'],
+    u: ['#e39a2b', '#bf7514', '#f7c56c'],
+    i: ['#4a2013', '#2c110a', '#7d4028'],
+    c: ['#ecd2ad', '#d2b08a', '#fff3df'],
+    l: ['#d7ebe6', '#b3d3cc', '#f3fffb'],
+  };
+  // truer colours for some drinks, by glass and colour
+  const GOLD = ['#f1cd6a', '#d9ab3e', '#fbe7ae'], WINE = ['#9b1830', '#6d0d1f', '#c4405a'], BERRY = ['#7d2a5c', '#581a3f', '#a9527f'];
+  const TINTS = {
+    'flute u': GOLD, 'coupe u': GOLD, 'cup r': WINE, 'wine r': WINE, 'tumbler r': WINE, 'highball m': BERRY, 'flute m': BERRY,
+    'coupe i': ['#3a180d', '#220c06', '#c99a6b'],
+  };
+  // the glass for a drink that has a photo, so none in data.js
+  const USUAL = { champagne: 'flute', long: 'highball', short: 'tumbler', hot: 'cup', beer: 'beer', soft: 'highball' };
 
   // out: glass outline, liquid: what is filled, shade: darker right side,
   // surface and rim: ellipses as [cx, cy, rx, ry], ice: [x, y, size, rotation], garnish: [x, y]
@@ -94,5 +118,23 @@ const drawGlass = (() => {
     return `<svg viewBox="${g.viewBox || '0 0 80 116'}" aria-hidden="true"><clipPath id="${id}"><path d="${g.liquid}"/></clipPath>${parts.join('')}</svg>`;
   }
 
-  return drawGlass;
+  function drawShot(drink) {
+    const [bottom, middle, top] = [...drink.colors].map(key => LIQUIDS[key]);
+    const garnish = drink.recipe.some(line => line.startsWith('frișcă')) ? 'whipped' : '';
+    if (!middle) return drawGlass('shot', { liquid: bottom[0], shade: bottom[1], surface: bottom[2], garnish });
+    if (!top) return drawGlass('shot', { surface: middle[2], layers: [middle[0], middle[0], bottom[0], bottom[0], bottom[0]], garnish });
+    return drawGlass('shot', { surface: top[2], layers: [top[0], top[0], middle[0], middle[0], bottom[0], bottom[0], bottom[0]], garnish });
+  }
+  function drawDrink(drink) {
+    if (drink.type === 'shot') return drawShot(drink);
+    const [shape, garnish] = (drink.glass || USUAL[drink.type]).split(' ');
+    const [bottom, top] = [...drink.colors].map(key => TINTS[`${shape} ${key}`] || LIQUIDS[key]);
+    if (!top) return drawGlass(shape, { liquid: bottom[0], shade: bottom[1], surface: bottom[2], garnish });
+    return drawGlass(shape, { surface: top[2], layers: [top[0], bottom[0], bottom[0]], garnish });
+  }
+  // shots and the drinks with a glass in data.js are drawn, the others have a photo
+  const picture = (drink, extra) => drink.type === 'shot' || drink.glass ? drawDrink(drink) :
+    `<img src="img/${String(drink.n).padStart(2, '0')}.jpg" width="640" height="594" ${extra}>`;
+
+  return { drawGlass, drawDrink, picture, LIQUIDS };
 })();

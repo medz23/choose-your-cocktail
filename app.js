@@ -32,44 +32,21 @@
   const ABOUT = { rakomelo: 'rachiu cu miere', linie: 'aquavit cu chimen' };
   const about = name => Object.keys(ABOUT).filter(key => LABEL[key] === name).map(key => `<small>${ABOUT[key]}</small>`).join('');
 
-  // the glasses on the shelf: label, glass shape, liquid, shaded side, surface, garnish
+  // the glasses on the shelf: label, glass shape, garnish. Their colours are in glass.js
   const COLORS = {
-    r: ['Roșu', 'wine', '#e0263b', '#b0142b', '#f4596a', 'orange'],
-    z: ['Roz', 'flute', '#f58fb0', '#dc6a92', '#ffc0d2', ''],
-    o: ['Portocaliu', 'highball', '#ff8a1f', '#e36a0a', '#ffb055', 'orange'],
-    g: ['Galben', 'coupe', '#f7d33c', '#dcb11f', '#fff3b8', 'lemon'],
-    v: ['Verde', 'tumbler', '#4fb53a', '#35902a', '#8bdc70', 'lime'],
-    a: ['Albastru', 'highball', '#1f9fe6', '#1179bd', '#74cdfa', 'lime'],
-    m: ['Mov', 'coupe', '#8a4fd0', '#6b35ad', '#b98af0', 'cherry'],
-    u: ['Auriu', 'tumbler', '#e39a2b', '#bf7514', '#f7c56c', 'peel'],
-    i: ['Închis', 'highball', '#4a2013', '#2c110a', '#7d4028', 'straw'],
-    c: ['Crem', 'tumbler', '#ecd2ad', '#d2b08a', '#fff3df', 'cream'],
-    l: ['Limpede', 'wine', '#d7ebe6', '#b3d3cc', '#f3fffb', 'mint'],
-  };
-  // truer colours for some drinks, by glass and colour
-  const GOLD = ['#f1cd6a', '#d9ab3e', '#fbe7ae'], WINE = ['#9b1830', '#6d0d1f', '#c4405a'], BERRY = ['#7d2a5c', '#581a3f', '#a9527f'];
-  const TINTS = {
-    'flute u': GOLD, 'coupe u': GOLD, 'cup r': WINE, 'wine r': WINE, 'tumbler r': WINE, 'highball m': BERRY, 'flute m': BERRY,
-    'coupe i': ['#3a180d', '#220c06', '#c99a6b'],
+    r: ['Roșu', 'wine', 'orange'],
+    z: ['Roz', 'flute', ''],
+    o: ['Portocaliu', 'highball', 'orange'],
+    g: ['Galben', 'coupe', 'lemon'],
+    v: ['Verde', 'tumbler', 'lime'],
+    a: ['Albastru', 'highball', 'lime'],
+    m: ['Mov', 'coupe', 'cherry'],
+    u: ['Auriu', 'tumbler', 'peel'],
+    i: ['Închis', 'highball', 'straw'],
+    c: ['Crem', 'tumbler', 'cream'],
+    l: ['Limpede', 'wine', 'mint'],
   };
   const VIVID = ['r', 'z', 'o', 'g', 'v', 'a', 'm']; // what the "Colorate" glass selects
-
-  // ---------- drinks without a photo (the glasses are drawn in glass.js) ----------
-
-  function drawShot(drink) {
-    const [bottom, middle, top] = [...drink.colors].map(key => COLORS[key]);
-    const garnish = drink.recipe.some(line => line.startsWith('frișcă')) ? 'whipped' : '';
-    if (!middle) return drawGlass('shot', { liquid: bottom[2], shade: bottom[3], surface: bottom[4], garnish });
-    if (!top) return drawGlass('shot', { surface: middle[4], layers: [middle[2], middle[2], bottom[2], bottom[2], bottom[2]], garnish });
-    return drawGlass('shot', { surface: top[4], layers: [top[2], top[2], middle[2], middle[2], bottom[2], bottom[2], bottom[2]], garnish });
-  }
-
-  function drawServed(drink) {
-    const [shape, garnish] = drink.glass.split(' ');
-    const [bottom, top] = [...drink.colors].map(key => TINTS[`${shape} ${key}`] || COLORS[key].slice(2));
-    if (!top) return drawGlass(shape, { liquid: bottom[0], shade: bottom[1], surface: bottom[2], garnish });
-    return drawGlass(shape, { surface: top[2], layers: [top[0], bottom[0], bottom[0]], garnish });
-  }
 
   // ---------- small helpers ----------
 
@@ -78,8 +55,6 @@
   const servedAs = drink => drink.type === 'hot' ? 'hot' : 'cold';
   const isPlain = drink => !!drink.plain;        // poured as it is, so not counted as a cocktail
   const inCatalogue = drink => drink.n <= 106;   // the printed one; newer drinks show no number
-  const photo = (drink, extra) => `<img src="img/${String(drink.n).padStart(2, '0')}.jpg" width="640" height="594" ${extra}>`;
-  const picture = (drink, extra) => isShot(drink) ? drawShot(drink) : drink.glass ? drawServed(drink) : photo(drink, extra);
   const strengthMeter = level =>
     `<span class="strength"><span class="levels" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= level ? ' class="full"' : ''}></i>`).join('')}</span>${STRENGTH[level]}</span>`;
 
@@ -155,8 +130,10 @@
 
   const rainbow = drawGlass('highball', { surface: '#f4596a', layers: ['#e0263b', '#ff8a1f', '#f7d33c', '#4fb53a', '#1f9fe6'] });
   $('colors').innerHTML = `<button data-vivid>${rainbow}<span>Colorate</span></button>` +
-    Object.entries(COLORS).map(([key, [label, shape, liquid, shade, surface, garnish]]) =>
-      `<button data-color="${key}">${drawGlass(shape, { liquid, shade, surface, garnish })}<span>${label}</span></button>`).join('');
+    Object.entries(COLORS).map(([key, [label, shape, garnish]]) => {
+      const [liquid, shade, surface] = LIQUIDS[key];
+      return `<button data-color="${key}">${drawGlass(shape, { liquid, shade, surface, garnish })}<span>${label}</span></button>`;
+    }).join('');
 
   $('type').innerHTML = Object.entries(TYPE).map(([key, label]) => `<button class="pill" data-type="${key}">${label}</button>`).join('');
   $('served').innerHTML = Object.entries(SERVED).map(([key, label]) => `<button class="pill" data-served="${key}">${label}</button>`).join('');
@@ -450,4 +427,11 @@
   load();
   showSaved();
   update();
+
+  // the games link to a recipe with the number of the drink, like index.html#32
+  const linked = DRINKS.find(drink => drink.n === +location.hash.slice(1));
+  if (linked) {
+    history.replaceState(null, '', location.pathname + location.search); // so that a refresh doesn't open it again
+    openRecipe(linked.n);
+  }
 })();

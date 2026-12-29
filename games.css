@@ -94,7 +94,7 @@
   justify-content: center;
   height: 76px;
 }
-.icon svg {
+.icon > svg {
   display: block;
   height: 72px;
 }
@@ -480,18 +480,18 @@
 .duel.desk [data-side="0"] {
   transform: none;
 }
-/* Air hockey and Ping-pong: while they play, the table fills the window */
-.game:has(.rink.on) {
+/* while they play, the table fills the window */
+.game:has(.full.on) {
   padding-top: 0;
 }
-.game:has(.rink.on) > header,
-.game:has(.rink.on) > .rule {
+.game:has(.full.on) > header,
+.game:has(.full.on) > .rule {
   display: none;
 }
-.stage:has(.rink.on) {
+.stage:has(.full.on) {
   margin-top: 0;
 }
-.rink.on [data-side] span {
+.full.on [data-side] span {
   opacity: 0.4;
 }
 .rink i {
@@ -565,6 +565,128 @@
   bottom: 0;
   border-radius: 7px 7px 0 0;
 }
+/* Prinde băutura and Băutură sălbatică */
+.fall i,
+.wild i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.fall svg,
+.wild svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fall .drop {
+  width: calc(var(--size) * 0.69);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) * -0.345);
+}
+.fall .plate {
+  display: none;
+  width: calc(var(--half) * 2);
+  margin: -5px 0 0 calc(var(--half) * -1);
+}
+.fall.on .plate {
+  display: block;
+}
+.fall .gone {
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+.fall em {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--hi);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  pointer-events: none;
+  animation: float 0.7s forwards;
+}
+.fall .bad {
+  color: #ff9aa6;
+}
+.lives {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  color: var(--hi);
+  font-size: 19px;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+.fall .quit {
+  top: 4px;
+  right: 4px;
+}
+.wild [data-side] {
+  background: linear-gradient(#54101f 0 56%, #7a2a2c 56% calc(56% + 7px), #430b19 calc(56% + 7px));
+}
+.wild .prey {
+  width: calc(var(--size) * 0.69);
+  height: var(--size);
+  margin: calc(var(--size) * -1) 0 0 calc(var(--size) * -0.345);
+  transform-origin: 50% 100%;
+}
+.wild .shaker {
+  width: 53px;
+  height: 92px;
+  margin: -46px 0 0 -26px;
+}
+.wild .gone {
+  opacity: 0;
+  transition: transform 0.2s, opacity 0.35s;
+}
+.wild .lands {
+  transition: transform 0.2s ease-in, opacity 0.35s;
+}
+.wild .runs {
+  transition: transform 0.6s ease-in;
+}
+.tag {
+  position: absolute;
+  inset: 40px 18px auto;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.tag b {
+  font-size: 18px;
+}
+.tag strong {
+  font-family: var(--disp);
+  font-size: clamp(30px, 8.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.tag small {
+  color: var(--soft);
+  font-size: 16px;
+}
+/* a phone on its side: no room for it above the bar */
+@media (max-height: 480px) {
+  .tag {
+    justify-items: start;
+    text-align: left;
+  }
+}
+.prize img,
+.prize svg {
+  display: block;
+  width: auto;
+  height: min(26vh, 230px);
+  border-radius: 6px;
+}
+@keyframes float {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -46px);
+  }
+}
 .quit {
   position: absolute;
   top: calc(50% - 22px);
@@ -577,7 +699,7 @@
   line-height: 1;
   opacity: 0.6;
 }
-.rink.on .quit {
+.full.on .quit {
   display: block;
 }
 .duel.go [data-side] {

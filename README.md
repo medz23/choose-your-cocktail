@@ -6,7 +6,7 @@ Filter 119 cocktails, 23 shots and 18 plain drinks (sparkling wine, beer, mulled
 
 Tap the heart to keep favourites, and "Am băut asta" to add a drink, with the time, to your own list of what you had each evening, with a counter for each drink; a random GIF or picture pops up every time. Both the favourites and the list stay in the visitor's browser (`localStorage`): nothing is sent anywhere, and everyone sees only their own.
 
-`games.html` has a few drinking games for the same evening. On one phone: a wheel with everybody's names, air hockey and ping-pong for two, slots, a deathroll, a race, a bomb, a full glass to pass around without spilling and others; in a one-on-one challenge the loser gets a shot, then both have a ten-minute break. A score, in the same browser, counts what everybody had to drink, and the GIFs show up here too. Some games can also be played without names, everybody on their own phone. Every dozen rounds it asks for a glass of water.
+`games.html` has a few drinking games for the same evening. On one phone: a wheel with everybody's names, air hockey and ping-pong for two, slots, a deathroll, a race, a bomb, falling drinks to catch on a tray, a random drink from the menu to catch in a shaker, a full glass to pass around without spilling and others; in a one-on-one challenge the loser gets a shot, then both have a ten-minute break. A score, in the same browser, counts what everybody had to drink, and the GIFs show up here too. Some games can also be played without names, everybody on their own phone. Every dozen rounds it asks for a glass of water.
 
 Plain HTML, CSS and JavaScript: no build step and no dependencies. To try it on your computer, open `index.html` in a browser.
 
@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. To try it on 
 | Photos | `img/`, named by drink number (`07.jpg`), 640 × 594 px |
 | Colours of the page | the first lines of `style.css` |
 | Filter names | the top of `app.js` |
-| The drawn glasses | `glass.js` |
+| The drawn glasses and their colours | `glass.js` |
 | What the games say | the top of `games.js` |
 | Time zone of the list | `TIME_ZONE`, at the top of `app.js` |
 | GIFs and pictures | put the file in `gif/` and its name in `GIFS`, at the end of `data.js` |

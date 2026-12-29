@@ -40,12 +40,14 @@
     'racoon-remember.gif', 'water-drink.gif',
   ];
 
-  // the glasses in the games: shape, liquid, shaded side, surface, garnish
+  const DITTOS = 0.2; // how many drinks are only water in disguise, in Prinde băutura and Băutură sălbatică
+  const MISTAKES = 3; // Prinde băutura: after so many it's over
+  const THROWS = 4; // Băutură sălbatică: then it runs away
+
+  // the glasses in the games: shape, colour (the letters from data.js), garnish
   const GLASSES = [
-    ['highball', '#1f9fe6', '#1179bd', '#74cdfa', 'lime'], ['coupe', '#f7d33c', '#dcb11f', '#fff3b8', 'lemon'],
-    ['wine', '#e0263b', '#b0142b', '#f4596a', 'orange'], ['tumbler', '#4fb53a', '#35902a', '#8bdc70', 'lime'],
-    ['flute', '#f58fb0', '#dc6a92', '#ffc0d2', ''], ['highball', '#ff8a1f', '#e36a0a', '#ffb055', 'orange'],
-    ['coupe', '#8a4fd0', '#6b35ad', '#b98af0', 'cherry'], ['tumbler', '#e39a2b', '#bf7514', '#f7c56c', 'peel'],
+    ['highball', 'a', 'lime'], ['coupe', 'g', 'lemon'], ['wine', 'r', 'orange'], ['tumbler', 'v', 'lime'],
+    ['flute', 'z', ''], ['highball', 'o', 'orange'], ['coupe', 'm', 'cherry'], ['tumbler', 'u', 'peel'],
   ];
 
   // ---------- small helpers ----------
@@ -67,10 +69,12 @@
       return value && typeof value === typeof otherwise ? value : otherwise;
     } catch { return otherwise; }
   };
+  const colorOf = i => LIQUIDS[GLASSES[i][1]][0];
   function glass(i) {
-    const [shape, liquid, shade, surface, garnish] = GLASSES[i % GLASSES.length];
+    const [shape, color, garnish] = GLASSES[i % GLASSES.length], [liquid, shade, surface] = LIQUIDS[color];
     return drawGlass(shape, { liquid, shade, surface, garnish });
   }
+  const waterGlass = () => drawGlass('tumbler', { liquid: '#bfe6f7', shade: '#98cfe8', surface: '#e6f7fd' });
 
   // everything comes up once, in random order, before anything repeats
   function deck(list) {
@@ -238,13 +242,20 @@
   const HOCKEY = `<svg viewBox="0 0 110 90" aria-hidden="true"><path d="M70 12h20M78 26h24" stroke="#f3c5c9" stroke-width="4" stroke-linecap="round" opacity=".6"/><svg x="4" y="26" width="60" height="60">${mallet('#ff8a1f', '#d9650c', '#ffb055')}</svg><svg x="60" y="36" width="38" height="38">${LIME}</svg></svg>`;
   const PADDLE = '<svg viewBox="0 0 110 100" aria-hidden="true"><g transform="rotate(38 46 46)"><rect x="39" y="58" width="14" height="40" rx="6" fill="#c98a4b"/><circle cx="46" cy="36" r="31" fill="#d91c37"/><path d="M46 5a31 31 0 0 1 0 62c12-7 18-18 18-31S58 12 46 5z" fill="#a5122a"/><path d="M24 58h44l-8 9H32z" fill="#e3ab6d"/></g><circle cx="90" cy="70" r="11" fill="#fff6ec"/><path d="M90 59a11 11 0 0 1 0 22c5-3 7-6 7-11s-2-8-7-11z" fill="#f3c5c9"/></svg>';
 
+  const PLATE = '<svg viewBox="0 0 140 26" aria-hidden="true"><path d="M2 9c0 9 30 15 68 15s68-6 68-15z" fill="#c98f98"/><ellipse cx="70" cy="9" rx="68" ry="8" fill="#fff6ec"/><ellipse cx="70" cy="8.5" rx="57" ry="5.4" fill="#f3c5c9"/></svg>';
+  const SHAKER = '<svg viewBox="0 0 70 122" aria-hidden="true"><path d="M12 46h46l-6 66q-.8 8-8 8H26q-7.2 0-8-8z" fill="#d5dae2"/><path d="M45 46h13l-6 66q-.8 8-8 8h-6z" fill="#a4acba"/>' +
+    '<path d="M10 45c0-12 7-20 14-25h22c7 5 14 13 14 25z" fill="#e8ebf0"/><path d="M44 20h2c7 5 14 13 14 25H47c0-10-1-18-3-25z" fill="#b7bfcb"/><rect x="23" y="2" width="24" height="20" rx="7" fill="#d5dae2"/><path d="M39 2h1a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7h-1z" fill="#a4acba"/>' +
+    '<rect x="8" y="43" width="54" height="6" rx="3" fill="#f7f9fb"/><path d="M21 58l4 48" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".8"/></svg>';
+  const FALLING = `<svg viewBox="0 0 100 104" aria-hidden="true"><path d="M22 4v22M78 10v18M88 30v12" stroke="#f3c5c9" stroke-width="4" stroke-linecap="round" opacity=".5"/><svg x="25" y="8" width="50" height="72">${glass(1)}</svg><svg x="6" y="82" width="88" height="17">${PLATE}</svg></svg>`;
+  const THROWN = `<svg viewBox="0 0 110 104" aria-hidden="true"><path d="M12 96c2-22 8-36 20-48" fill="none" stroke="#f3c5c9" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><g transform="rotate(24 66 54)"><svg x="38" y="4" width="57" height="99">${SHAKER}</svg></g></svg>`;
+
   // a cherry with a burning stem
   const CHERRY = '<svg class="cherry" viewBox="0 0 120 130" aria-hidden="true"><path d="M60 52C62 32 74 20 94 16" fill="none" stroke="#7cc443" stroke-width="5" stroke-linecap="round"/>' +
     '<circle cx="58" cy="86" r="38" fill="#d91c37"/><path d="M58 48c30 6 30 70 0 76a38 38 0 0 0 0-76z" fill="#a5122a"/><path d="M48 52c6 6 16 6 22 0" fill="none" stroke="#8c0f22" stroke-width="4" stroke-linecap="round"/>' +
     '<ellipse cx="40" cy="74" rx="7" ry="11" fill="#fff" opacity=".6" transform="rotate(28 40 74)"/>' +
     '<path class="spark" d="M96 2l3 9 9-3-5 8 8 5-9 2 1 9-7-6-7 6 1-9-9-2 8-5-5-8 9 3z" fill="#f5df8b"/></svg>';
   const RINGS = `<svg viewBox="0 0 100 86" aria-hidden="true">${[[27, 28, 0], [68, 24, 5], [46, 62, 3]].map(([x, y, color]) =>
-    `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${GLASSES[color][1]}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="12" fill="${GLASSES[color][1]}"/>`).join('')}</svg>`;
+    `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${colorOf(color)}" stroke-width="5"/><circle cx="${x}" cy="${y}" r="12" fill="${colorOf(color)}"/>`).join('')}</svg>`;
   const STOPWATCH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6v12M40 6h20M80 24l7-7" stroke="#f3c5c9" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="56" r="37" fill="#fff6ec"/><path d="M50 19a37 37 0 0 1 0 74c14-8 20-22 20-37s-6-29-20-37z" fill="#f3c5c9"/><circle cx="50" cy="56" r="37" fill="none" stroke="#a8475d" stroke-width="6"/><path d="M50 56V31" stroke="#d91c37" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="56" r="5" fill="#d91c37"/></svg>';
 
   const SLOTS = '<svg viewBox="0 0 110 90" aria-hidden="true"><path d="M98 52V24" stroke="#f3c5c9" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="20" r="8" fill="#d91c37"/><rect x="4" y="12" width="84" height="68" rx="10" fill="#f5df8b"/><path d="M4 66h84v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 70z" fill="#d9ab3e"/>' +
@@ -545,7 +556,7 @@
   function fingers() {
     if (navigator.maxTouchPoints < 2) { noSensor(); return; }
     show('<div class="touch"><p class="say">Puneți toți câte un deget</p></div>');
-    const area = $('stage').firstChild, down = new Map(), colors = deck(GLASSES.map(([, liquid]) => liquid));
+    const area = $('stage').firstChild, down = new Map(), colors = deck(GLASSES.map((glass, i) => colorOf(i)));
     let chosen = false;
     const place = (ring, { clientX, clientY }) => {
       const { left, top } = area.getBoundingClientRect();
@@ -627,7 +638,7 @@
   function table(isHockey, names = shuffle(players), lost) {
     const robot = own && isHockey, alone = own && !isHockey, desk = navigator.maxTouchPoints < 2, sides = alone ? [1] : [0, 1]; // 0 is at the top
     const hints = !desk ? [] : [robot ? '' : isHockey ? 'W A S D' : 'A D', isHockey ? '← ↑ ↓ →' : '← →'], labels = robot ? ['Telefonul', 'Tu'] : !alone && names[1] ? names : [];
-    show(`<div class="duel rink${isHockey ? ' hockey' : ''}${alone ? ' one' : ''}${desk ? ' desk' : ''}">` +
+    show(`<div class="duel full rink${isHockey ? ' hockey' : ''}${alone ? ' one' : ''}${desk ? ' desk' : ''}">` +
       sides.map(side => `<div data-side="${side}"><b>${safe(labels[side] || '') || '&nbsp;'}</b><span>${hints[side] || '&nbsp;'}</span></div>`).join('') +
       `<i class="ring"></i><i class="puck">${isHockey ? LIME : ''}</i>${sides.map(side => `<i class="bat">${isHockey ? mallet(...(side ? ['#ff8a1f', '#d9650c', '#ffb055'] : ['#1f9fe6', '#1179bd', '#74cdfa'])) : ''}</i>`).join('')}` +
       '<button class="quit" aria-label="Închide">×</button><button class="pill main">Start</button></div>');
@@ -845,6 +856,31 @@
     };
   }
 
+  // one after the other, then the list, and the last one drinks. play(name, then) gives then() the result and what to show,
+  // write(result) is how it looks in the list, distance(result) how far it is from the best one
+  function takeTurns(names, play, write, distance, game, lost) {
+    const order = shuffle(names), results = [];
+    const turn = () => {
+      const name = order[results.length];
+      play(name, (result, html) => {
+        results.push({ name, result });
+        const following = order[results.length];
+        show(html, following ? [`Urmează ${following}`, turn] : ['Clasament', ranking]);
+      });
+    };
+    const ranking = () => {
+      results.sort((a, b) => distance(a.result) - distance(b.result));
+      const worst = distance(results[results.length - 1].result), losers = results.filter(({ result }) => distance(result) === worst).map(({ name }) => name);
+      const all = losers.length === names.length, last = losers.pop(), who = losers.length ? `${losers.join(', ')} și ${last}` : last, drink = losers.length ? 'beau' : 'bea';
+      losers.push(last);
+      show(`<ol class="ranking">${results.map(({ name, result }) => `<li><span>${safe(name)}</span><b>${write(result)}</b></li>`).join('')}</ol><p class="big">${all ? 'Egalitate!' : safe(who)}</p>` +
+        (lost ? '' : `<p class="task">${all ? 'bea toată lumea' : `${drink} o gură`}</p>`),
+        !lost ? ['Încă o rundă', () => next(game)] : all ? ['Încă o dată', () => game(names, lost)] : askLoser(who, lost));
+      if (!lost) drinks(losers, all ? 'Toată lumea bea' : `${who} ${drink} o gură`);
+    };
+    turn();
+  }
+
   // ----- Fix 10 secunde
 
   function tenSeconds(names = players, lost) {
@@ -855,23 +891,7 @@
       });
       return;
     }
-    const order = shuffle(names), results = [];
-    const turn = () => {
-      const name = order[results.length];
-      stopwatch(`<p class="big">${safe(name)}</p>`, (time, face) => {
-        results.push({ name, time });
-        const following = order[results.length];
-        show(face, following ? [`Urmează ${following}`, turn] : ['Clasament', ranking]);
-      });
-    };
-    const ranking = () => {
-      results.sort((a, b) => Math.abs(a.time - 10) - Math.abs(b.time - 10));
-      const loser = results[results.length - 1].name;
-      show(`<ol class="ranking">${results.map(({ name, time }) => `<li><span>${safe(name)}</span><b>${seconds(time)}</b></li>`).join('')}</ol><p class="big">${safe(loser)}</p>${lost ? '' : '<p class="task">bea o gură</p>'}`,
-        lost ? askLoser(loser, lost) : ['Încă o rundă', () => next(tenSeconds)]);
-      if (!lost) drinks([loser]);
-    };
-    turn();
+    takeTurns(names, (name, then) => stopwatch(`<p class="big">${safe(name)}</p>`, then), seconds, time => Math.abs(time - 10), tenSeconds, lost);
   }
   // Start, then Stop, then what comes after, with the seconds and the clock that shows them
   function stopwatch(above, then) {
@@ -886,6 +906,222 @@
         if (passed() > 30) halt();
       }, 50);
     }]);
+  }
+
+  // ----- Prinde băutura: they fall and you catch them with a tray. The ones that wobble are dittos: water that looks like a drink
+
+  function catching(names = players, lost) {
+    const rain = []; // the same for everybody in this round
+    const result = (name, caught) => `${name && `<p class="big">${safe(name)}</p>`}<p class="clock">${caught}</p><p class="task">${caught === 1 ? 'băutură prinsă' : 'băuturi prinse'}</p>`;
+    if (!lost && !named()) {
+      fall('', rain, caught => show(`${result('', caught)}<p class="best">${record(caught)}</p>`, ['Încă o dată', () => next(catching)]));
+      return;
+    }
+    takeTurns(names, (name, then) => fall(name, rain, caught => then(caught, result(name, caught))), String, caught => -caught, catching, lost);
+  }
+
+  function fall(name, rain, then) {
+    show(`<div class="duel one full fall"><div data-side="1"><b>${safe(name) || '&nbsp;'}</b><span>&nbsp;</span></div><p class="lives"></p><i class="plate">${PLATE}</i>` +
+      '<button class="quit" aria-label="Închide">×</button><button class="pill main">Start</button></div>');
+    const area = $('stage').firstChild, [table, lives, plate, quit, start] = area.children, count = table.lastChild, held = new Set();
+    let falling = [], width, height, size, half, line, at, to, caught = 0, mistakes = 0, sent = 0, passed = 0, nextAt = 0.3, before;
+
+    const measure = () => {
+      if (width === area.clientWidth && height === area.clientHeight) return;
+      [width, height] = [area.clientWidth, area.clientHeight];
+      size = clamp(Math.min(width, height) * 0.2, 54, 96); // of a glass
+      half = clamp(width * 0.17, 54, 100); // of the tray
+      line = height * 0.86; // where the tray is
+      area.style.setProperty('--size', `${size}px`);
+      area.style.setProperty('--half', `${half}px`);
+    };
+    const drawLives = () => { lives.textContent = '●'.repeat(MISTAKES - mistakes) + '○'.repeat(mistakes); };
+    const say = (x, y, text, kind = '') => { // a word that floats away
+      const word = document.createElement('em');
+      word.className = kind;
+      word.textContent = text;
+      word.style.left = `${clamp(x, 50, width - 50)}px`;
+      word.style.top = `${y}px`;
+      area.append(word);
+      setTimeout(() => word.remove(), 700);
+    };
+    const mistake = (x, y, text) => {
+      mistakes += 1;
+      drawLives();
+      say(x, y, text, 'bad');
+      table.animate?.([{ background: '#d91c37' }, {}], 350);
+      navigator.vibrate?.(120);
+    };
+    const reveal = drop => { // it was water all along
+      drop.el.innerHTML = waterGlass();
+      drop.el.classList.add('gone');
+      setTimeout(() => drop.el.remove(), 600);
+    };
+
+    // more and more often, faster and faster
+    function send() {
+      const drop = rain[sent] ||= { x: Math.random(), kind: Math.floor(Math.random() * GLASSES.length), ditto: sent > 2 && Math.random() < DITTOS, turn: (Math.random() - 0.5) * 24 };
+      const el = document.createElement('i');
+      el.className = 'drop';
+      el.innerHTML = glass(drop.kind);
+      area.append(el);
+      falling.push({ ...drop, el, y: -0.12, speed: 1.1 / (0.25 + 2.3 * 0.976 ** sent) });
+      nextAt = passed + 0.12 + 1.1 * 0.979 ** sent;
+      sent += 1;
+    }
+    function step(now) {
+      const time = clamp((now - before) / 1000, 0.001, 0.034);
+      before = now;
+      passed += time;
+      measure();
+      const push = (held.has('arrowright') || held.has('d')) - (held.has('arrowleft') || held.has('a'));
+      if (push) to = at + push * width * 0.06;
+      at += (clamp(to, half, width - half) - at) * Math.min(1, time * 30);
+      plate.style.transform = `translate(${at.toFixed(1)}px, ${line.toFixed(1)}px)`;
+      if (passed >= nextAt) send();
+
+      falling = falling.filter(drop => {
+        const foot = drop.y * height + size / 2, x = size * 0.4 + drop.x * (width - size * 0.8);
+        drop.y += drop.speed * time;
+        const y = drop.y * height, wave = drop.ditto ? Math.sin(passed * 14 + drop.turn) * 0.09 : 0;
+        drop.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${drop.turn}deg) scale(${1 + wave}, ${1 - wave})`;
+        const onTray = foot < line && y + size / 2 >= line && Math.abs(x - at) < half + size * 0.1;
+        if (!onTray && y + size / 2 < height) return true;
+        if (drop.ditto) reveal(drop); else drop.el.remove();
+        if (onTray && drop.ditto) mistake(x, line - size * 1.6, 'Ditto!');
+        else if (onTray) { caught += 1; count.textContent = caught; say(x, line - size, '+1'); navigator.vibrate?.(12); }
+        else if (!drop.ditto) mistake(x, height - 50, 'Poc!');
+        return false;
+      });
+      if (mistakes < MISTAKES) { frame = requestAnimationFrame(step); return; }
+      timer = setTimeout(() => { stop(); then(caught); }, 900); // a moment to see what happened
+    }
+
+    start.onclick = () => {
+      start.hidden = true;
+      area.classList.add('on'); // fills the window
+      measure();
+      at = to = width / 2;
+      count.textContent = 0;
+      drawLives();
+      before = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+    area.onpointerdown = area.onpointermove = ({ clientX }) => { to = clientX - area.getBoundingClientRect().left; };
+    quit.onclick = () => $('game').close();
+    document.onkeydown = ({ key }) => held.add(key.toLowerCase());
+    document.onkeyup = ({ key }) => held.delete(key.toLowerCase());
+  }
+
+  // ----- Băutură sălbatică: a random drink from the menu walks on the bar, you catch it by throwing a shaker
+
+  const wildDrink = deck(DRINKS.filter(drink => !drink.plain));
+
+  function wild() {
+    const name = named(1) ? nextPlayer() : '', drink = wildDrink(), ditto = Math.random() < DITTOS;
+    const again = [name && players.length > 1 ? 'Următorul' : 'Încă una', () => next(wild)];
+    show(`<div class="duel one wild"><div data-side="1"></div><p class="lives"></p><p class="tag">${name && `<b>${safe(name)}</b>`}<strong>${drink.name}</strong><small>${drink.abv ? `cam ${drink.abv}% alcool` : 'fără alcool'}</small></p>` +
+      `<i class="prey">${drawDrink(drink).replace('<svg', '<svg preserveAspectRatio="xMidYMax meet"')}</i><i class="shaker">${SHAKER}</i></div>`);
+    const area = $('stage').firstChild, [, lives, tag, prey, shaker] = area.children, title = tag.querySelector('strong');
+    const pace = [0.7, 0.9, 1.2, 1.5][drink.strength], side = Math.random() * 6; // the strong ones run faster
+    let left = THROWS, state = 'free', passed = 0, width, height, size, x = 0, flight, from, before = performance.now();
+
+    const drawLives = () => { lives.textContent = '●'.repeat(left) + '○'.repeat(THROWS - left); };
+    const bar = () => height * 0.56, rest = () => height - 76; // where the drink walks, where the shaker waits
+    const put = (el, x, y, more = '') => { el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${more}`; };
+    const wait = (action, time) => { timer = setTimeout(action, calm() ? time / 2 : time); };
+
+    function step(now) {
+      const time = clamp((now - before) / 1000, 0.001, 0.034);
+      before = now;
+      passed += time;
+      [width, height] = [area.clientWidth, area.clientHeight];
+      size = clamp(Math.min(width, height * 0.8) * 0.36, 84, 170);
+      area.style.setProperty('--size', `${size}px`);
+      if (state !== 'caught' && state !== 'fled') {
+        const wave = ditto && passed % 2.2 > 1.7 ? Math.sin(passed * 34) * 0.06 : 0; // look closely
+        x = width * (0.5 + 0.3 * Math.sin(passed * pace + side) + 0.04 * Math.sin(passed * pace * 2.7));
+        put(prey, x, bar() - Math.abs(Math.sin(passed * pace * 3.4)) * size * 0.08, `scale(${1 + wave}, ${1 - wave})`);
+      }
+      if (state === 'free') put(shaker, width / 2, rest() - Math.max(0, Math.sin(passed * 5)) ** 3 * 9); // it hops, so you know what to throw
+      if (state === 'flying') {
+        flight.time = Math.min(1, flight.time + time / 0.42);
+        put(shaker, width / 2 + (flight.x - width / 2) * flight.time, rest() + (bar() - size * 0.45 - rest()) * flight.time - Math.sin(Math.PI * flight.time) * height * 0.07,
+          `rotate(${(flight.x < width / 2 ? -1 : 1) * 360 * flight.time}deg) scale(${1 - 0.25 * flight.time})`);
+        if (flight.time === 1) { if (Math.abs(flight.x - x) < size * 0.26 + 16) catchIt(); else miss(); }
+      }
+      frame = requestAnimationFrame(step);
+    }
+    function miss() {
+      state = 'missed';
+      left -= 1;
+      drawLives();
+      shaker.classList.add('gone');
+      wait(() => { shaker.classList.remove('gone'); if (left) state = 'free'; else flee(); }, 450);
+    }
+    // it goes into the shaker, which shakes three times. The strong ones sometimes get out
+    function catchIt() {
+      const escapes = !ditto && Math.random() < [0, 0.1, 0.2, 0.3][drink.strength] ? 1 + Math.floor(Math.random() * 2) : 0;
+      let shakes = 0;
+      state = 'caught';
+      prey.classList.add('gone');
+      put(prey, x, bar() - size * 0.4, 'scale(0)');
+      shaker.classList.add('lands');
+      put(shaker, x, bar() - 34, 'scale(0.75)');
+      const shake = () => {
+        if (shakes === escapes && escapes) { getOut(); return; }
+        if (shakes === 3) { if (ditto) { title.textContent = 'Hm?'; wait(finish, 800); } else finish(); return; }
+        shakes += 1;
+        if (!calm()) shaker.firstChild.animate?.(['0', '-16deg', '16deg', '-8deg', '0'].map(turn => ({ transform: `rotate(${turn})` })), 380);
+        navigator.vibrate?.(40);
+        wait(shake, 620);
+      };
+      wait(shake, 420);
+    }
+    function getOut() {
+      left -= 1;
+      drawLives();
+      state = 'missed';
+      prey.classList.remove('gone');
+      shaker.classList.add('gone');
+      title.textContent = 'A scăpat!';
+      wait(() => { title.textContent = drink.name; shaker.classList.remove('gone', 'lands'); if (left) state = 'free'; else flee(); }, 900);
+    }
+    function flee() {
+      state = 'fled';
+      prey.classList.add('runs');
+      put(prey, x < width / 2 ? -size : width + size, bar());
+      wait(() => {
+        stop();
+        show(`${name && `<p class="big">${safe(name)}</p>`}<p class="say">${drink.name} a fugit!</p><p class="task">${name ? 'bea' : 'Bei'} o gură</p>`, again);
+        if (name) drinks([name]); else cheer('Bei o gură');
+      }, 700);
+    }
+    function finish() {
+      stop();
+      navigator.vibrate?.([60, 60, 160]);
+      if (ditto) {
+        show(`<img src="gif/${encodeURIComponent(waterPicture())}" alt=""><p class="big">Ditto!</p><p class="task">Părea ${drink.name}, dar e apă. ${name ? `${safe(name)} bea` : 'Bei'} un pahar.</p>`, again);
+        $('stage').querySelector('img').onerror = event => event.target.remove();
+        return;
+      }
+      show(`<p class="big">${name ? safe(name) : 'Ai prins-o!'}</p>${name && '<p class="task">a prins</p>'}<div class="prize">${picture(drink, 'alt=""')}</div><p class="say">${drink.name}</p><p class="task">${drink.recipe.join(', ')}</p>`,
+        again, ['Rețeta', () => { location.href = `index.html#${drink.n}`; }]);
+    }
+
+    // a flick goes in its direction, a tap goes where you tapped
+    const spot = ({ clientX, clientY }) => { const { left, top } = area.getBoundingClientRect(); return [clientX - left, clientY - top]; };
+    const launch = to => { if (state === 'free') { state = 'flying'; flight = { x: clamp(to, 0, width), time: 0 }; } };
+    area.onpointerdown = event => { from = spot(event); };
+    area.onpointerup = event => {
+      if (!from) return;
+      const [toX, toY] = spot(event), up = from[1] - toY;
+      launch(up > 30 ? width / 2 + (toX - from[0]) / up * (rest() - bar() + size * 0.45) : toX);
+      from = null;
+    };
+    document.onkeydown = event => { if (event.key === ' ') { event.preventDefault(); launch(width / 2); } };
+    drawLives();
+    frame = requestAnimationFrame(step);
   }
 
   // ----- Comanda: each one repeats the order and it gets one glass longer
@@ -1015,7 +1251,7 @@
       ['Gata', () => { next(challenge); cheer(`${loser} bea un shot`, 0); }], ['Alt shot', () => drinkShot(loser)]);
   }
   const CHALLENGES = [
-    { name: 'Deathroll', start: deathroll }, { name: 'Duel', start: duel }, { name: 'Air hockey', start: hockey }, { name: 'Ping-pong', start: pingPong }, { name: 'Fix 10 secunde', start: tenSeconds }, { name: 'Cursa', start: race },
+    { name: 'Deathroll', start: deathroll }, { name: 'Duel', start: duel }, { name: 'Air hockey', start: hockey }, { name: 'Ping-pong', start: pingPong }, { name: 'Fix 10 secunde', start: tenSeconds }, { name: 'Cursa', start: race }, { name: 'Prinde băutura', start: catching },
   ];
 
   // own: what to do when everybody has their own phone. best: how a record is written, least: the smaller, the better
@@ -1024,6 +1260,8 @@
     challenge: { name: 'Provocare 1v1', rule: `Cine pierde bea un shot. Apoi amândoi au pauză ${CHALLENGE_PAUSE} minute.`, icon: STICKS, start: challenge },
     hockey: { name: 'Air hockey', rule: `Doi pe același ecran, până la ${GOALS} goluri. Cine pierde bea.`, own: `Joci cu telefonul, până la ${GOALS} goluri. Dacă pierzi, bei.`, icon: HOCKEY, start: hockey },
     pong: { name: 'Ping-pong', rule: `Doi pe același ecran, până la ${GOALS} puncte. Cine pierde bea.`, own: 'Joci cu peretele. Cine ține cele mai puține lovituri bea.', best: value => plural(value, 'lovitură', 'lovituri'), icon: PADDLE, start: pingPong },
+    catch: { name: 'Prinde băutura', rule: 'Prinzi băuturile cu tava. Cele care tremură sunt ditto: apă. Cine prinde cele mai puține bea.', best: value => plural(value, 'băutură', 'băuturi'), icon: FALLING, start: catching },
+    wild: { name: 'Băutură sălbatică', rule: 'Arunci shakerul după o băutură din meniu. Ce prinzi, aia bei. Unele sunt ditto: apă.', icon: THROWN, start: wild },
     deathroll: { name: 'Deathroll', rule: `Tragi un număr până la cel dinainte, de la ${DEATHROLL_FROM} în jos. Cine nimerește 1 bea.`, own: 'Scrii numărul celui dinainte și tragi. Cine nimerește 1 bea.', icon: DIE, start: deathroll },
     slots: { name: 'Păcănele', rule: 'O pereche: alegi cine bea. Nimic: bei tu.', icon: SLOTS, start: slots },
     race: { name: 'Cursa', rule: 'Ultimul pahar ajuns la capăt bea.', icon: glass(5), start: race },
@@ -1036,8 +1274,8 @@
     order: { name: 'Comanda', rule: 'Ții minte paharele și le apeși în ordine. Cine greșește bea.', own: 'Ții minte paharele și le apeși în ordine. Cine ajunge la cele mai puține bea.', best: value => plural(value, 'pahar', 'pahare'), icon: glass(0) + glass(1) + glass(3), start: takeOrder },
   };
   const LISTS = {
-    one: ['wheel', 'challenge', 'hockey', 'pong', 'deathroll', 'slots', 'race', 'bomb', 'tray', 'fingers', 'duel', 'ten', 'order'],
-    own: ['ten', 'reflexes', 'hockey', 'pong', 'tray', 'order', 'slots', 'deathroll'],
+    one: ['wheel', 'challenge', 'hockey', 'pong', 'catch', 'wild', 'deathroll', 'slots', 'race', 'bomb', 'tray', 'fingers', 'duel', 'ten', 'order'],
+    own: ['ten', 'reflexes', 'hockey', 'pong', 'catch', 'wild', 'tray', 'order', 'slots', 'deathroll'],
   };
   const ruleOf = game => (own && game.own) || game.rule;
 

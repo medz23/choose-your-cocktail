@@ -73,6 +73,12 @@ button:focus-visible {
   border-color: var(--hi);
   color: var(--hi-ink);
 }
+.link {
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (min-width: 700px) {
   .wrap {
     padding-inline: 28px;
@@ -103,6 +109,28 @@ button:focus-visible {
   max-width: 46ch;
   color: var(--soft);
   font-size: 17px;
+}
+.mine {
+  margin-top: 16px;
+}
+.mine .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mine svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.mine b {
+  color: var(--hi);
+}
+.mine b:empty {
+  display: none;
+}
+.mine [aria-pressed="true"] b {
+  color: inherit;
 }
 .shelf {
   display: grid;
@@ -330,6 +358,30 @@ button:focus-visible {
   grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
   gap: 22px 14px;
 }
+.item {
+  position: relative;
+}
+.like {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 7px;
+}
+.like svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #3b0715b3;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.like[aria-pressed="true"] svg {
+  fill: var(--hi);
+  stroke: var(--hi);
+}
 .card {
   display: flex;
   flex-direction: column;
@@ -440,7 +492,7 @@ button:focus-visible {
 dialog {
   width: min(920px, 100vw);
   max-width: none;
-  max-height: none;
+  max-height: 100vh;
   margin: auto;
   padding: 0;
   border: 0;
@@ -452,7 +504,17 @@ dialog::backdrop {
   background: #1d0209d9;
 }
 .recipe {
+  position: relative;
   display: grid;
+}
+.recipe .like {
+  top: 5px;
+  right: 5px;
+}
+.recipe .like svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
 }
 .recipe .photo {
   background: #54101f;
@@ -518,10 +580,180 @@ dialog::backdrop {
   gap: 10px;
   margin-top: 20px;
 }
+.recipe .drank {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* next to "Dă-mi altul" there is no room left for "Anulează" */
+.recipe .drank:has(+ #another:not([hidden])) {
+  flex-basis: 100%;
+}
+#log {
+  width: min(540px, 100vw);
+}
+.log {
+  padding: 28px 24px 0;
+}
+.log h2 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(30px, 6vw, 42px);
+  line-height: 1.05;
+}
+#log-total {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 17px;
+  max-width: 40ch;
+}
+.log h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 26px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.log h3 span {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+.log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.log li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #6d1f34;
+  font-size: 17px;
+}
+.log time {
+  color: var(--hi);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.log .photo {
+  height: 48px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #54101f;
+}
+.log img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.log .photo svg {
+  display: block;
+  height: 42px;
+  margin: 3px auto 0;
+}
+.log .name {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.log .remove {
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--soft);
+}
+.log .gone time,
+.log .gone .name {
+  opacity: 0.5;
+}
+.log .gone .name span {
+  text-decoration: line-through;
+}
+.log .note {
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.log .actions {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--deep);
+}
+#cheers {
+  width: max-content;
+  max-width: 100vw;
+  height: fit-content;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+}
+#cheers::backdrop {
+  background: #1d0209f2;
+}
+#cheers[open] {
+  animation: cheers 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+#cheers img {
+  display: block;
+  width: min(84vw, 440px, 58vh * var(--ratio));
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+#cheers .word {
+  margin-top: 16px;
+  font-family: var(--disp);
+  font-size: clamp(42px, 11vw, 60px);
+  line-height: 1.1;
+  color: var(--hi);
+}
+#cheers-drink {
+  font-size: 18px;
+}
+@keyframes cheers {
+  from {
+    transform: scale(0.6) rotate(-6deg);
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .log button.name:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
 @media (max-width: 719px) {
   dialog {
     height: 100dvh;
     max-height: 100dvh;
+  }
+  .log {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding-inline: 18px;
+  }
+  .log .actions {
+    margin-top: auto;
+  }
+  .log .actions button {
+    width: 100%;
   }
   .recipe {
     min-height: 100%;
@@ -530,12 +762,22 @@ dialog::backdrop {
   .recipe .text {
     display: flex;
     flex-direction: column;
+    padding-bottom: 0;
   }
+  /* always in sight, however long the recipe is */
   .recipe .actions {
+    position: sticky;
+    bottom: 0;
     margin-top: auto;
-    padding-top: 20px;
+    padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--deep);
   }
-  .recipe .actions button {
+  .recipe .drank {
+    flex-grow: 1;
+  }
+  .recipe .drank .pill,
+  #another,
+  #another:not([hidden]) + #close {
     flex: 1;
   }
 }
@@ -549,6 +791,9 @@ dialog::backdrop {
   .recipe .photo,
   .recipe img {
     height: 100%;
+  }
+  .recipe .like {
+    right: calc(50% + 5px);
   }
   .recipe img {
     aspect-ratio: auto;

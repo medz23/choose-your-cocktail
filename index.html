@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alege-ți cocktailul</title>
-  <meta name="description" content="90 de cocktailuri și 16 shoturi pentru Revelion. Alege culoarea, tăria și ingredientele pe care le vrei sau nu le vrei.">
+  <meta name="description" content="112 cocktailuri și 21 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele pe care le vrei sau nu le vrei.">
   <meta property="og:title" content="Alege-ți cocktailul">
-  <meta property="og:description" content="90 de cocktailuri și 16 shoturi pentru Revelion. Alege culoarea, tăria și ingredientele.">
+  <meta property="og:description" content="112 cocktailuri și 21 de shoturi pentru Revelion. Alege tipul, culoarea, tăria și ingredientele.">
   <meta name="theme-color" content="#6a0f27">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,19 +17,31 @@
 
   <header class="top wrap" id="top">
     <h1>Alege-ți cocktailul</h1>
-    <p>Avem <span id="total">90 de cocktailuri și 16 shoturi</span>. Spune ce culoare vrei, cât de tare să fie și ce să aibă sau să nu aibă în el.</p>
+    <p>Avem <span id="total">112 cocktailuri și 21 de shoturi</span>, plus șampanie, bere, vin fiert și soft drinks. Spune ce culoare și ce tip vrei, cât de tare să fie și ce să aibă sau să nu aibă în pahar.</p>
+    <div class="row mine" role="group" aria-label="Ale tale">
+      <button class="pill" data-mine="liked">Preferate<b id="liked-count"></b></button>
+      <button class="pill" id="open-log">Ce am băut<b id="log-count"></b></button>
+    </div>
     <div class="shelf" id="colors" role="group" aria-label="Culoare"></div>
   </header>
 
   <main class="wrap columns">
     <div class="filters">
       <section>
+        <h2>Ce tip de băutură?</h2>
+        <div class="row" id="type" role="group" aria-label="Tip"></div>
+      </section>
+      <section>
+        <h2>Caldă sau rece?</h2>
+        <div class="row" id="served" role="group" aria-label="Caldă sau rece"></div>
+      </section>
+      <section>
         <h2>Cât de tare?</h2>
         <div class="row" id="strength" role="group" aria-label="Tărie"></div>
       </section>
       <section>
         <h2>Cum să fie?</h2>
-        <div class="row" id="taste" role="group" aria-label="Gust și fel"></div>
+        <div class="row" id="taste" role="group" aria-label="Gust"></div>
       </section>
       <section>
         <h2>Ingrediente</h2>
@@ -53,7 +65,7 @@
   <!-- phones and narrow windows only: jumps to the results and back to the filters -->
   <div class="bar">
     <button class="main" id="jump"></button>
-    <button class="pill" id="clear" hidden>Șterge tot</button>
+    <button class="pill" id="clear" hidden>Șterge filtrele</button>
   </div>
 
   <dialog id="recipe" aria-labelledby="recipe-name">
@@ -65,11 +77,34 @@
         <ul id="recipe-list"></ul>
         <p class="how" id="recipe-how"></p>
         <div class="actions">
+          <div class="drank">
+            <button class="pill" id="drank">Am băut asta</button>
+            <button class="link" id="undo" hidden>Anulează</button>
+          </div>
           <button class="pill main" id="another">Dă-mi altul</button>
           <button class="pill" id="close">Închide</button>
         </div>
       </div>
+      <button class="like" id="recipe-like"></button>
     </div>
+  </dialog>
+
+  <dialog id="log" aria-labelledby="log-name">
+    <div class="log">
+      <h2 id="log-name">Ce am băut</h2>
+      <p id="log-total" aria-live="polite"></p>
+      <div id="log-list"></div>
+      <p class="note" id="log-note"></p>
+      <div class="actions">
+        <button class="pill" id="log-close">Închide</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="cheers" aria-labelledby="cheers-word" aria-describedby="cheers-drink">
+    <div id="cheers-gif"></div>
+    <p class="word" id="cheers-word"></p>
+    <p id="cheers-drink"></p>
   </dialog>
 
   <script src="data.js"></script>
